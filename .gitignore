@@ -17,6 +17,8 @@ interface.json
 reference-*.json
 practice.json
 *.mp4
+!docs/model2_replay.mp4
+!docs/model2_mujoco.mp4
 *.mov
 *.webm
 

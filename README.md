@@ -8,6 +8,16 @@ Built by **Team The Mentalist** (team T06) for the **Humanoid Dance track** of t
 
 > Final model: **91.21 / 100** on the official local practice evaluator, with **98.5 % joint-angle accuracy** (44.31 / 45) on completed runs.
 
+<p align="center">
+  <img src="docs/model2_mujoco.gif" alt="Unitree G1 robot model dancing the Street routine in MuJoCo, driven by Model 2" width="340">
+  &nbsp;
+  <img src="docs/model2_replay.gif" alt="Stick-figure evaluator replay of Model 2 performing the Street routine" width="440">
+  <br><em>Left: Model 2 on the G1 23-DoF model in MuJoCo (<a href="docs/model2_mujoco.mp4">720p video</a>, rendered with <code>dance_kit/tools/render_mujoco.py</code>).
+  Right: the official evaluator's replay (<a href="docs/model2_replay.mp4">video</a>). Both show the full 22.4 s routine.</em>
+</p>
+
+![Four MuJoCo snapshots of Model 2 at 2, 8, 14 and 20 seconds into the routine](docs/model2_mujoco_frames.png)
+
 ---
 
 ## Task
@@ -83,6 +93,12 @@ Official local practice evaluator: 3 environments × 4 start times = 12 runs.
 
 Model 2 joint-angle accuracy on completed runs: **98.5 %** (44.31 / 45).
 
+![Scores of the four models per environment](docs/results.png)
+
+Where Model 2's points go, as a share of each term's maximum:
+
+![Model 2 score breakdown by term and environment](docs/model2_breakdown.png)
+
 ### What we learned
 
 - **Moderate domain randomization helped** (Model 1 → Model 2: +3.6 points, mostly in the perturbed environments).
@@ -128,10 +144,11 @@ sha256sum models/policy_model2.onnx
 │   ├── tools/
 │   │   ├── reference_to_csv.py # organiser reference -> trainer CSV
 │   │   ├── check_onnx.py       # opset, shapes, determinism, size, SHA-256
-│   │   └── play_onnx.py        # watch a policy in the MuJoCo viewer
+│   │   ├── play_onnx.py        # watch a policy in the MuJoCo viewer
+│   │   └── render_mujoco.py    # render a policy to an MP4 video (offscreen)
 │   └── legacy_video_pipeline/  # early video -> GVHMR -> GMR path (not used for the final model)
 ├── models/policy_model2.onnx
-└── docs/                       # plots / GIFs
+└── docs/                       # result charts, replay GIF + MP4
 ```
 
 ---
@@ -165,7 +182,13 @@ pip install mujoco onnxruntime numpy
 python dance_kit/tools/play_onnx.py models/policy_model2.onnx <interface.json> <path/to/g1_23dof.xml>
 ```
 
-`play_onnx.py` approximates the evaluator. Official scores come only from the organiser's runner.
+To record a video instead (needs `ffmpeg`):
+
+```bash
+MUJOCO_GL=egl python dance_kit/tools/render_mujoco.py models/policy_model2.onnx <interface.json> <path/to/g1_23dof.xml> model2.mp4
+```
+
+`play_onnx.py` and `render_mujoco.py` approximate the evaluator. Official scores come only from the organiser's runner.
 
 ### Organiser files (not included)
 
