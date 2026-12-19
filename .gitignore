@@ -1,0 +1,58 @@
+# --- Secrets: never commit ---
+*.pem
+*.key
+id_*
+*.ppk
+.env
+.env.*
+*credentials*
+*secret*
+*password*
+
+# --- Organiser files (not ours to share) ---
+runner.py
+test_submission.sh
+export_onnx.sh
+interface.json
+reference-*.json
+practice.json
+*.mp4
+*.mov
+*.webm
+
+# --- Evaluator / training outputs ---
+logs/
+outputs/
+practice_*/
+dance-work/
+score.json
+private.json
+evaluator.log
+*.log
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.pkl
+
+# --- Models: only the published final policy ---
+*.onnx
+!models/policy_model2.onnx
+
+# --- Archives ---
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+
+# --- Python / tooling ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store

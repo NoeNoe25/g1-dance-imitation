@@ -1,0 +1,77 @@
+{
+  "_note": "Order from the official handoff PDF p.11 (Dec 15). Scales and phase formula still to confirm from interface.json / runner.py.",
+  "obs_dim": 80,
+  "action_dim": 23,
+  "opset": 18,
+  "control_dt": 0.025,
+  "obs_layout": [
+    {
+      "name": "base_ang_vel",
+      "size": 3,
+      "scale": 1.0
+    },
+    {
+      "name": "projected_gravity",
+      "size": 3,
+      "scale": 1.0
+    },
+    {
+      "name": "zeros_command",
+      "size": 3,
+      "scale": 1.0
+    },
+    {
+      "name": "phase_sin_cos",
+      "size": 2,
+      "scale": 1.0
+    },
+    {
+      "name": "joint_pos_rel",
+      "size": 23,
+      "scale": 1.0
+    },
+    {
+      "name": "joint_vel",
+      "size": 23,
+      "scale": 1.0
+    },
+    {
+      "name": "last_action",
+      "size": 23,
+      "scale": 1.0
+    }
+  ],
+  "action": {
+    "type": "joint_position_offset",
+    "scale": "per_joint",
+    "target": "default_pos + scale * action",
+    "_note": "'per_joint' keeps the trainer's G1_23DOF_ACTION_SCALE (0.35-0.55). Put a number (e.g. 0.25) here only if runner.py uses one flat scale."
+  },
+  "joint_order": [
+    "left_hip_pitch_joint",
+    "left_hip_roll_joint",
+    "left_hip_yaw_joint",
+    "left_knee_joint",
+    "left_ankle_pitch_joint",
+    "left_ankle_roll_joint",
+    "right_hip_pitch_joint",
+    "right_hip_roll_joint",
+    "right_hip_yaw_joint",
+    "right_knee_joint",
+    "right_ankle_pitch_joint",
+    "right_ankle_roll_joint",
+    "waist_yaw_joint",
+    "left_shoulder_pitch_joint",
+    "left_shoulder_roll_joint",
+    "left_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "left_wrist_roll_joint",
+    "right_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_shoulder_yaw_joint",
+    "right_elbow_joint",
+    "right_wrist_roll_joint"
+  ],
+  "physics_dt": 0.0025,
+  "routine_s": 22.4
+}
