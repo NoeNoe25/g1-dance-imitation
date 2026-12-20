@@ -4,7 +4,7 @@ A motion-tracking policy that makes a **Unitree G1 EDU (23-DoF)** humanoid imita
 
 Built by **Team The Mentalist** (team T06) for the **Humanoid Dance track** of the **Cloud11 Bangkok Robot Coding Competition 2026**.
 
-**Contributors:** Su Sandi Linn, Hein Htet Soe
+**Team:** Hsu Myat Noe, Su Sandi Linn, Hein Htet Soe
 
 > Final model: **91.21 / 100** on the official local practice evaluator, with **98.5 % joint-angle accuracy** (44.31 / 45) on completed runs.
 
@@ -228,4 +228,4 @@ This project is not affiliated with or endorsed by Unitree Robotics or the compe
 
 ## Licence
 
-Our own code and the trained model are released under the [MIT License](LICENSE). Copyright © 2026 Su Sandi Linn and Hein Htet Soe (Team The Mentalist).
+Our own code and the trained model are released under the [MIT License](LICENSE). Copyright © 2026 Hsu Myat Noe, Su Sandi Linn and Hein Htet Soe (Team The Mentalist).
